@@ -1,0 +1,484 @@
+.admin-complaint-list-wrapper {
+  min-height: 100vh;
+  background: linear-gradient(135deg, #F4F7FB 0%, #E6F2FF 100%);
+  font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+.complaint-list-header {
+  background: linear-gradient(135deg, #0A4DA2 0%, #00AEEF 100%);
+  color: white;
+  padding: 30px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 8px 20px rgba(0, 0, 0, 0.12);
+  border-bottom: 2px solid rgba(0, 174, 239, 0.3);
+}
+
+.complaint-list-header h1 {
+  font-size: 32px;
+  margin: 0;
+  margin-bottom: 5px;
+  font-weight: 700;
+}
+
+.complaint-list-header p {
+  margin: 0;
+  font-size: 14px;
+  opacity: 0.95;
+  font-weight: 500;
+}
+
+.btn-back {
+  background: rgba(255, 255, 255, 0.15);
+  color: white;
+  border: 1.5px solid rgba(255, 255, 255, 0.3);
+  padding: 10px 20px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 14px;
+  font-weight: 600;
+  transition: all 200ms ease-in-out;
+}
+
+.btn-back:hover {
+  background: rgba(255, 255, 255, 0.25);
+  border-color: rgba(255, 255, 255, 0.5);
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15);
+}
+
+.complaint-list-content {
+  padding: 40px;
+  max-width: 1400px;
+  margin: 0 auto;
+}
+
+/* Filter Section */
+.filter-section {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  margin-bottom: 30px;
+  border: 1px solid #e5e7eb;
+}
+
+.filter-section h2 {
+  font-size: 20px;
+  color: #0A4DA2;
+  margin: 0 0 24px 0;
+  font-weight: 700;
+}
+
+.filter-form {
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.form-group-horizontal {
+  display: flex;
+}
+
+.search-input {
+  flex: 1;
+  padding: 12px 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  transition: all 200ms ease-in-out;
+}
+
+.search-input:hover {
+  border-color: #9ca3af;
+}
+
+.search-input:focus {
+  outline: none;
+  border-color: #0A4DA2;
+  box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.1);
+}
+
+.filters-row {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+  gap: 16px;
+}
+
+.filter-select,
+.filter-date {
+  padding: 12px 16px;
+  border: 2px solid #d1d5db;
+  border-radius: 10px;
+  font-size: 14px;
+  font-family: inherit;
+  background: white;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+}
+
+.filter-select:hover,
+.filter-date:hover {
+  border-color: #9ca3af;
+}
+
+.filter-select:focus,
+.filter-date:focus {
+  outline: none;
+  border-color: #0A4DA2;
+  box-shadow: 0 0 0 3px rgba(10, 77, 162, 0.1);
+}
+
+.filter-buttons {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+.btn-search,
+.btn-clear {
+  padding: 12px 28px;
+  border: none;
+  border-radius: 10px;
+  font-size: 14px;
+  font-weight: 700;
+  cursor: pointer;
+  transition: all 200ms ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+}
+
+.btn-search {
+  background: linear-gradient(135deg, #0A4DA2 0%, #00AEEF 100%);
+  color: white;
+  box-shadow: 0 4px 12px rgba(10, 77, 162, 0.2);
+}
+
+.btn-search:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 8px 20px rgba(10, 77, 162, 0.3);
+}
+
+.btn-clear {
+  background: white;
+  color: #0A4DA2;
+  border: 2px solid #0A4DA2;
+  font-weight: 700;
+}
+
+.btn-clear:hover {
+  background: #F4F7FB;
+  box-shadow: 0 4px 12px rgba(10, 77, 162, 0.15);
+}
+
+/* Complaints Section */
+.complaints-section {
+  background: white;
+  padding: 32px;
+  border-radius: 16px;
+  box-shadow: 0 2px 12px rgba(0, 0, 0, 0.06);
+  border: 1px solid #e5e7eb;
+}
+
+.no-complaints {
+  text-align: center;
+  padding: 60px 20px;
+  color: #6b7280;
+}
+
+.no-complaints p {
+  font-size: 16px;
+  margin: 0;
+  font-weight: 500;
+}
+
+.table-responsive {
+  overflow-x: auto;
+}
+
+.complaints-table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+.complaints-table thead {
+  background: #f3f4f6;
+  border-bottom: 2px solid #e5e7eb;
+}
+
+.complaints-table th {
+  padding: 16px;
+  text-align: left;
+  font-weight: 700;
+  color: #0A4DA2;
+  white-space: nowrap;
+  text-transform: uppercase;
+  letter-spacing: 0.5px;
+  font-size: 12px;
+}
+
+.complaints-table td {
+  padding: 16px;
+  border-bottom: 1px solid #e5e7eb;
+}
+
+.complaint-row:hover {
+  background-color: #f9fafb;
+  transition: background-color 200ms ease-in-out;
+}
+
+.crn-cell {
+  font-weight: 700;
+  color: #0A4DA2;
+}
+
+.crn-badge {
+  background: #E0F2FE;
+  color: #0A4DA2;
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.badge-anonymous,
+.badge-named {
+  padding: 6px 12px;
+  border-radius: 8px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+}
+
+.badge-anonymous {
+  background: #f3e8e8;
+  color: #dc2626;
+}
+
+.badge-named {
+  background: #E0F2FE;
+  color: #0A4DA2;
+}
+
+.status-badge {
+  padding: 6px 16px;
+  border-radius: 20px;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-block;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.status-submitted {
+  background: #fef3c7;
+  color: #92400e;
+}
+
+.status-review {
+  background: #bfdbfe;
+  color: #1e40af;
+}
+
+.status-investigation {
+  background: #d1fae5;
+  color: #065f46;
+}
+
+.status-closed {
+  background: #e5e7eb;
+  color: #374151;
+}
+
+.escalated-yes {
+  color: #dc2626;
+  font-weight: 700;
+}
+
+.escalated-no {
+  color: #6b7280;
+  font-weight: 600;
+}
+
+.btn-view-details {
+  background: linear-gradient(135deg, #0A4DA2 0%, #00AEEF 100%);
+  color: white;
+  border: none;
+  padding: 8px 16px;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 12px;
+  font-weight: 700;
+  transition: all 200ms ease-in-out;
+  text-transform: uppercase;
+  letter-spacing: 0.3px;
+}
+
+.btn-view-details:hover {
+  box-shadow: 0 4px 12px rgba(10, 77, 162, 0.3);
+  transform: translateY(-2px);
+}
+
+/* Pagination */
+.pagination {
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  gap: 12px;
+  margin-top: 30px;
+  flex-wrap: wrap;
+}
+
+.btn-pagination {
+  padding: 10px 16px;
+  border: 2px solid #d1d5db;
+  background: white;
+  border-radius: 8px;
+  cursor: pointer;
+  font-size: 13px;
+  font-weight: 600;
+  transition: all 200ms ease-in-out;
+}
+
+.btn-pagination:hover:not(:disabled) {
+  background: #0A4DA2;
+  color: white;
+  border-color: #0A4DA2;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(10, 77, 162, 0.2);
+}
+
+.btn-pagination:disabled {
+  opacity: 0.5;
+  cursor: not-allowed;
+}
+
+.page-info {
+  color: #374151;
+  font-size: 13px;
+  font-weight: 700;
+  padding: 0 20px;
+}
+
+/* Responsive Design */
+@media (max-width: 1024px) {
+  .complaint-list-content {
+    padding: 25px;
+  }
+
+  .filters-row {
+    grid-template-columns: repeat(2, 1fr);
+  }
+
+  .complaints-table {
+    font-size: 13px;
+  }
+
+  .complaints-table th,
+  .complaints-table td {
+    padding: 12px;
+  }
+}
+
+@media (max-width: 768px) {
+  .complaint-list-header {
+    flex-direction: column;
+    gap: 15px;
+    align-items: flex-start;
+    padding: 20px;
+  }
+
+  .complaint-list-header h1 {
+    font-size: 22px;
+  }
+
+  .complaint-list-content {
+    padding: 15px;
+  }
+
+  .filter-section {
+    padding: 20px;
+  }
+
+  .filters-row {
+    grid-template-columns: 1fr;
+  }
+
+  .filter-buttons {
+    flex-direction: column;
+  }
+
+  .btn-search,
+  .btn-clear {
+    width: 100%;
+  }
+
+  .complaints-table {
+    font-size: 12px;
+  }
+
+  .complaints-table th,
+  .complaints-table td {
+    padding: 8px;
+  }
+
+  .pagination {
+    margin-top: 20px;
+  }
+
+  .page-info {
+    padding: 0 10px;
+  }
+}
+
+@media (max-width: 480px) {
+  .complaint-list-header {
+    padding: 15px;
+  }
+
+  .complaint-list-header h1 {
+    font-size: 18px;
+  }
+
+  .complaint-list-content {
+    padding: 10px;
+  }
+
+  .filter-section {
+    padding: 15px;
+  }
+
+  .search-input {
+    font-size: 16px; /* Prevents zoom */
+  }
+
+  .complaints-section {
+    padding: 15px;
+  }
+
+  .complaints-table {
+    font-size: 11px;
+  }
+
+  .complaints-table th,
+  .complaints-table td {
+    padding: 6px;
+  }
+
+  .crn-badge {
+    font-size: 10px;
+  }
+
+  .btn-view-details {
+    padding: 4px 8px;
+    font-size: 11px;
+  }
+
+  .table-responsive {
+    -webkit-overflow-scrolling: touch;
+  }
+}
